@@ -6,9 +6,9 @@ its project, area, kind and validated stage tags, resolve cross-references into 
 relations, and return the graph, its communities and a list of warnings. Clustering SHALL run on knowledge nodes
 only, never on stage or project nodes.
 
-#### Scenario: Every node is owned
+#### Scenario: Every knowledge node is owned
 - **WHEN** a workspace builds
-- **THEN** each node in the result has a `kind`, a `project` and an `area`, including stub nodes graphify adds for unresolved imports, which become `external` nodes owned by the importing project
+- **THEN** each node other than the pack's own process nodes (`stage:*` and `process:*`, which belong to an area or to none, never to a project) has a `kind`, a `project` and an `area`, including stub nodes graphify adds for unresolved imports, which become `external` nodes owned by the importing project
 
 #### Scenario: Process nodes do not skew clusters
 - **WHEN** communities are computed

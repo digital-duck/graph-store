@@ -29,10 +29,10 @@ it to its warnings once per project. Alternatives: `logging` (no handler is conf
 default) and printing to stderr from the helper (bypasses the warnings list that `build` and the UI show). The
 warnings list is the existing channel.
 
-**2. Keep `refs._same_content` returning a bool; return the reason through a second function.**
-`stale_notes` needs the reason, other callers need only the bool. A small `_compare(y, j)` returns
-`(same: bool, error: str | None)`; `_same_content` stays as a wrapper so nothing else changes. `stale_notes` appends
-`(could not compare: <error>)` to the "newer than" note when `error` is set.
+**2. Replace `refs._same_content` with `_compare`, which also returns the reason.**
+`stale_notes` was its only caller, so no bool wrapper is kept. `_compare(y, j)` returns
+`(same: bool, error: str | None)`; `stale_notes` appends `(could not compare: <error>)` to the "newer than" note
+when `error` is set.
 
 **3. Turn `cli.py` into a package, one module per command group, keeping `main` in `__init__`.**
 `workgraph/cli/__init__.py` defines the group and imports the group modules, which register their commands through
