@@ -29,4 +29,4 @@ All paths are in the zinet repo. Run `pytest` after each group. Each new test mu
 
 ## Workflow follow-up
 
-- Archive the change after the fixes are merged, so `graph-loading` becomes a durable spec in the store.
+- Archive the change after the fixes are merged, so `zinet/graph-loading` becomes a durable spec in the store.

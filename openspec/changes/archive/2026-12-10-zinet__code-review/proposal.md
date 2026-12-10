@@ -28,7 +28,7 @@ Out of scope: `prettify`, `roundtrip`, `render`, `algorithms`, and `vis` (later 
 ## Capabilities
 
 ### New Capabilities
-- `graph-loading`: how a graph file becomes a `Graph` and back: parsing and error reporting, import resolution and merging,
+- `zinet/graph-loading`: how a graph file becomes a `Graph` and back: parsing and error reporting, import resolution and merging,
   tolerated YAML spellings, round-trip fidelity, and the split between load errors and `validate` issues.
 
 ### Modified Capabilities

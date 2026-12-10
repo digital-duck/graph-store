@@ -1,4 +1,4 @@
-# graph-loading Specification
+# zinet/graph-loading Specification
 
 ## Purpose
 
