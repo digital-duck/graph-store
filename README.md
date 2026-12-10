@@ -68,6 +68,35 @@ Then use OpenSpec from inside the repo as usual (`openspec list`, `/openspec-exp
 `/openspec-archive-change`). Commands print `Using OpenSpec root: graph-store (...)` when they run against the store.
 Check the setup with `openspec context` and `openspec store doctor`.
 
+## The `graph-store` skill and CLI
+
+`skills/graph-store/SKILL.md` teaches Claude Code the naming and commit rules above, so a session in any integrated repo knows how to
+add a change to the store. It is global (not per repo). The `graph-store` command installs it. On a new machine, copy and paste:
+
+```bash
+git clone git@github.com:digital-duck/graph-store.git ~/openspec/graph-store
+openspec store register ~/openspec/graph-store
+pipx install ~/openspec/graph-store        # or: pip install ~/openspec/graph-store
+graph-store install-skill
+graph-store status
+```
+
+Start a new Claude Code session afterwards so it picks the skill up.
+
+- `graph-store install-skill` links `~/.claude/skills/graph-store` to the skill in your store checkout, so a `git pull` here updates it.
+  With no registered checkout it copies the skill bundled in the package. Options: `--mode link|copy`, `--force` (replace what is
+  there), `--dry-run`, `--skills-dir DIR`. It honours `$CLAUDE_CONFIG_DIR`.
+- `graph-store status` checks that `openspec` is on `PATH`, that the store is registered, and that the skill is installed and current
+  (exit 1 if not).
+- Without cloning first: `pipx install git+ssh://git@github.com/digital-duck/graph-store.git` then `graph-store install-skill`. That
+  installs a copy; after `pipx upgrade graph-store` run `graph-store install-skill --force` to refresh it.
+- By hand, without the CLI: `mkdir -p ~/.claude/skills && ln -sfn ~/openspec/graph-store/skills/graph-store ~/.claude/skills/graph-store`.
+
+The skill's source of truth is `skills/graph-store/SKILL.md` in this repo. Edit it here, commit and push it with the store.
+Each integrated repo's `CLAUDE.md` also carries a short `## OpenSpec` section with the same rules.
+
+Development: `pip install -e ".[dev]" && pytest`.
+
 ## Working rules
 
 - OpenSpec never pulls or pushes. Pull before you start and push after you archive, or other checkouts show stale specs.
