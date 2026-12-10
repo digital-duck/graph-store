@@ -9,11 +9,11 @@ code repo's own `openspec/` folder. Each code repo keeps only a pointer (`store:
 |---|---|---|
 | [zinet](https://github.com/digital-duck/zinet) | integrated | the `graph.yaml` format shared by the others |
 | [app-graph](https://github.com/digital-duck/app-graph) | integrated | migrated from repo-local OpenSpec |
-| [graflang](https://github.com/digital-duck/graflang) | planned | |
-| [work-graph](https://github.com/digital-duck/work-graph) | planned | |
-| [book-graph](https://github.com/digital-duck/book-graph) | planned | |
-| [data-graph](https://github.com/digital-duck/data-graph) | planned | |
-| [cve-coder](https://github.com/digital-duck/cve-coder) | planned | |
+| [graflang](https://github.com/digital-duck/graflang) | integrated | |
+| [work-graph](https://github.com/digital-duck/work-graph) | integrated | |
+| [book-graph](https://github.com/digital-duck/book-graph) | integrated | |
+| [data-graph](https://github.com/digital-duck/data-graph) | integrated | |
+| [cve-coder](https://github.com/digital-duck/cve-coder) | integrated | |
 
 Not in this store: `qigong` (a phone app with its own spec set and rules; it stays repo-local).
 
