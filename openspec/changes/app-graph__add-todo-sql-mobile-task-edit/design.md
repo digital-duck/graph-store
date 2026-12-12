@@ -21,13 +21,26 @@ See proposal.md for why.
 
 ## Decisions
 
+- **Blueprint first; code is generated (decided with the user, 2026-12-12).** Every mobile feature from here on is a
+  node in a `.graph.yaml` and `appgraph build` writes the code, as for the web frontend. The slice-1 hand-written code
+  is regenerated from the blueprint in this change on purpose: it is the first real build of a `react_native_expo`
+  component with a router, so it stress-tests the framework. The hand-written tests stay as the acceptance suite
+  (`verification:`), updated first for the behavior this change adds. The old code stays in git history.
+- **Modular blueprints, like the web frontend.** `mobile/app.graph.yaml` becomes an entry graph with `parts:`:
+  `shell` (HTTP client, token storage, auth state, root layout), `auth` (auth API, sign-in screen), `tasks` (tasks API,
+  labels, list and edit screens). Later slices add `projects`, `notes`, `contacts` parts without touching the others.
+  The single `api.ts` splits into `http.ts` (request, `ApiError`, the 401 hook, the URL rule) and one API module per
+  feature (`authApi.ts`, `tasksApi.ts`), so a feature's calls live in that feature's graph.
+- **The `react_native_expo` tech profile is updated first**: it now allows Expo Router (`src/app/` routes, nested
+  routes such as `task/[id]`), feature modules, and the packages this app uses, instead of "one screen, no router".
+- **Build into a redirect folder first**, compare, then copy over `apps/todo-sql/mobile/`, so a failed build never
+  leaves the app half-written.
 - **Edit on its own route (`task/[id]`), not inline.** A phone has no room for the web app's in-place form. A route
   gives a back button, keeps the list screen simple, and the same screen later serves project tasks. Alternative: a
   modal on the list screen, which is lighter now but is rebuilt when project tasks arrive.
-- **The edit screen reads the task from the list's data passed through the route, then saves with `PATCH`.** It sends
+- **The edit screen finds its task in `GET /tasks?personal=true` (there is no per-task GET) and saves with `PATCH`.** It sends
   only fields that differ from what was loaded (the web app does the same), so an edit does not overwrite a change made
-  elsewhere in a field the user did not touch. If the task is no longer in the loaded list, the screen refetches
-  `GET /tasks?personal=true` and finds it; there is no `GET /tasks/{id}` for personal tasks.
+  elsewhere in a field the user did not touch. If the task is not in the result, the screen closes (it was deleted elsewhere).
 - **Search and status go to the server** (`q`, `status`), with the search box debounced. Alternative: filter on the
   phone, rejected because the server's matching defines what "match" means and the list may grow.
 - **"Show done" is a client-side switch** like the web app: the list is fetched without a status and done tasks are
