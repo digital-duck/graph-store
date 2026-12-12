@@ -2,12 +2,12 @@
 
 ## 1. Framework: tech profile and modular blueprint
 
-- [ ] 1.1 Update the `react_native_expo` profile in `src/appgraph/build/tech_profiles.py` for Expo Router and feature modules (drop "one screen, no router"; allow `@react-native-community/datetimepicker`); verify the repo's tests pass (`pytest`) and the profile text names `src/app/` routes
-- [ ] 1.2 Split `apps/todo-sql/blueprint/mobile/app.graph.yaml` into an entry graph with `parts:` `shell`, `auth` and `tasks`, with `api.ts` split into `http.ts`, `authApi.ts`, `tasksApi.ts`; behavior unchanged; verify `appgraph validate apps/todo-sql/blueprint/main.graph.yaml` passes and `appgraph order` lists every node
+- [x] 1.1 Update the `react_native_expo` profile in `src/appgraph/build/tech_profiles.py` for Expo Router and feature modules (drop "one screen, no router"; allow `@react-native-community/datetimepicker`); verify the repo's tests pass (`pytest`) and the profile text names `src/app/` routes
+- [x] 1.2 Split `apps/todo-sql/blueprint/mobile/app.graph.yaml` into an entry graph with `parts:` `shell`, `auth` and `tasks`, with `api.ts` split into `http.ts`, `authApi.ts`, `tasksApi.ts`; behavior unchanged; verify `appgraph validate apps/todo-sql/blueprint/main.graph.yaml` passes and `appgraph order` lists every node
 
 ## 2. Regenerate slice 1 from the blueprint
 
-- [ ] 2.1 `appgraph build` the mobile component into a redirect folder with the existing 35 tests as the suite; verify tests and type check pass there, copy it over `apps/todo-sql/mobile/`, and verify `npm test` and `npm run build` pass in place (record any framework fix this needed)
+- [x] 2.1 `appgraph build` the mobile component into a redirect folder with the existing 35 tests as the suite; verify tests and type check pass there, copy it over `apps/todo-sql/mobile/`, and verify `npm test` and `npm run build` pass in place (record any framework fix this needed)
 
 ## 3. New behavior: blueprint and tests first
 

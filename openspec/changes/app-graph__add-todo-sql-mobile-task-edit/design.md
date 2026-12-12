@@ -73,3 +73,17 @@ Later, after cloud deployment: offline use, then a release build.
 - [Date picker is a native module] -> it ships in Expo Go for SDK 58; confirm in the first task, and fall back to a
   typed `YYYY-MM-DD` field with validation if it does not.
 - [Debounced search adds requests] -> wait about 300 ms and ignore out-of-date responses.
+
+## Findings from the first regeneration (2026-12-12)
+
+- **Acceptance tests expose loose contracts.** The first build passed 22 of 39 tests: the generated screens were
+  reasonable but used different words ('Tasks' for 'My tasks', 'New task' for 'What needs doing?') and invented a
+  route from the profile's example. A contract must state every user-visible string, role, label and route the tests
+  rely on. After sharpening the layout, sign-in and tasks-screen contracts, all 39 passed (5 model calls; 5 of 8 nodes
+  came from the cache).
+- **A single-component build with `--output-dir` writes straight into that folder and does not seed the scaffold**
+  (tests, `package.json`, lockfile, `app.json`, `tsconfig.json`, `assets`); seeding happens only for a whole-system
+  build. Copy the scaffold in first, or build in place.
+- **`config.ts` is generated from `settings.yaml`** for the mobile component and nothing imports it yet.
+- The module split changed the test files' import paths (`api` into `http`, `authApi`, `tasksApi`); behavior and
+  assertions are the slice-1 ones.
