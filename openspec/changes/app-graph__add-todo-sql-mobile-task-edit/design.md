@@ -1,0 +1,62 @@
+# Design
+
+## Context
+
+Slice 1 (`app-graph/mobile-auth`, `app-graph/mobile-personal-tasks`) is one list screen under an Expo Router auth guard
+with a single API client. The server already supports everything here: `PATCH /tasks/{id}` takes a partial body
+(`title`, `description`, `status`, `priority`, `due_date`; `due_date` may be null to clear it) and `GET /tasks` takes
+`personal`, `status` and `q`. Personal tasks have no assignee, milestone or tags, so the edit form omits them.
+See proposal.md for why.
+
+## Goals / Non-Goals
+
+**Goals:**
+- Edit a personal task completely, in a way later screens (project tasks) can reuse.
+- Search and status filter backed by the server, so the phone and the web app agree.
+
+**Non-Goals:**
+- Moving a personal task into a project (needs the project list; belongs to the Projects slice).
+- Tags, assignee, milestone, dependencies, comments, contact links (project and later slices).
+- Offline editing, optimistic updates, new backend routes.
+
+## Decisions
+
+- **Edit on its own route (`task/[id]`), not inline.** A phone has no room for the web app's in-place form. A route
+  gives a back button, keeps the list screen simple, and the same screen later serves project tasks. Alternative: a
+  modal on the list screen, which is lighter now but is rebuilt when project tasks arrive.
+- **The edit screen reads the task from the list's data passed through the route, then saves with `PATCH`.** It sends
+  only fields that differ from what was loaded (the web app does the same), so an edit does not overwrite a change made
+  elsewhere in a field the user did not touch. If the task is no longer in the loaded list, the screen refetches
+  `GET /tasks?personal=true` and finds it; there is no `GET /tasks/{id}` for personal tasks.
+- **Search and status go to the server** (`q`, `status`), with the search box debounced. Alternative: filter on the
+  phone, rejected because the server's matching defines what "match" means and the list may grow.
+- **"Show done" is a client-side switch** like the web app: the list is fetched without a status and done tasks are
+  dropped unless the switch is on or the status filter is Done.
+- **Due date entry:** a native date picker (`@react-native-community/datetimepicker`, bundled with Expo SDK 58) with a
+  Clear action; it produces `YYYY-MM-DD`. Alternative: a typed text field, rejected as error-prone on a phone.
+- **Overdue** compares the due date with the phone's local date and ignores done tasks.
+- **Priority** is shown and chosen as High, Normal, Low (the server's 1, 2, 3), the same names as the web app.
+
+## Roadmap (parity with the web app, what makes sense on a phone)
+
+Decided with the user: parity for what suits a phone; no offline until the backend is deployed to the cloud.
+
+1. This change: edit, search and filter for personal tasks.
+2. Tab bar (Projects, Tasks, Notes, Contacts) and the Projects list and detail: create, edit and delete a project,
+   members and roles, milestones, report as a progress bar.
+3. Project tasks with roles and 403 handling, the same edit screen, status filter in place of the board, tags,
+   assignee, milestone, dependencies as a picker, moving a personal task into a project.
+4. Notes (five kinds, tags, personal or project).
+5. Contacts (person or organisation, detail rows, tags, personal or project).
+6. Comments and contact links on tasks and notes; project activity.
+Left to the web app for now: Users and Data (admin), the board and timeline views, the burndown chart.
+Later, after cloud deployment: offline use, then a release build.
+
+## Risks / Trade-offs
+
+- [Partial `PATCH` sends only changed fields] -> a stale form can still overwrite a field the user did change; same as
+  the web app and acceptable for one user.
+- [A task opened from a stale list may be gone] -> the 404 path closes the screen and removes it.
+- [Date picker is a native module] -> it ships in Expo Go for SDK 58; confirm in the first task, and fall back to a
+  typed `YYYY-MM-DD` field with validation if it does not.
+- [Debounced search adds requests] -> wait about 300 ms and ignore out-of-date responses.
