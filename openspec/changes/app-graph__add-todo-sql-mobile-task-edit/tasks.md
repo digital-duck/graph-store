@@ -11,12 +11,12 @@
 
 ## 3. New behavior: blueprint and tests first
 
-- [ ] 3.1 Add to `tasks.graph.yaml`: the labels module, `updateTask` and the list `q`/`status` parameters, the `task/[id]` edit screen, and the list screen's search, filter, priority and overdue display, each with a contract and the `PATCH /tasks/{id}` and `GET /tasks` call contracts; verify `appgraph validate` passes
-- [ ] 3.2 Write the tests for every scenario in the spec delta (API client, labels, edit screen, list search and filter, overdue with a fixed date) and update the slice-1 list tests for "done hidden by default"; verify they fail against the slice-1 code for the right reasons
+- [x] 3.1 Add to `tasks.graph.yaml`: the labels module, `updateTask` and the list `q`/`status` parameters, the `task/[id]` edit screen, and the list screen's search, filter, priority and overdue display, each with a contract and the `PATCH /tasks/{id}` and `GET /tasks` call contracts; verify `appgraph validate` passes
+- [x] 3.2 Write the tests for every scenario in the spec delta (API client, labels, edit screen, list search and filter, overdue with a fixed date) and update the slice-1 list tests for "done hidden by default"; verify they fail against the slice-1 code for the right reasons
 
 ## 4. Generate and check
 
-- [ ] 4.1 `appgraph build` again; verify all tests and the type check pass in the redirect folder, then in place after copying
+- [x] 4.1 `appgraph build` again; verify all tests and the type check pass in the redirect folder, then in place after copying
 - [ ] 4.2 Confirm the date picker loads in Expo Go SDK 58 (verified on the phone in 5.2); if it does not, change the due-date node's contract to a validated `YYYY-MM-DD` field and rebuild
 
 ## 5. Docs and phone check
