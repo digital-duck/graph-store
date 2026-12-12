@@ -17,12 +17,12 @@
 ## 4. Generate and check
 
 - [x] 4.1 `appgraph build` again; verify all tests and the type check pass in the redirect folder, then in place after copying
-- [ ] 4.2 Confirm the date picker loads in Expo Go SDK 58 (verified on the phone in 5.2); if it does not, change the due-date node's contract to a validated `YYYY-MM-DD` field and rebuild
+- [x] 4.2 Confirm the date picker loads in Expo Go SDK 58 (verified on the phone in 5.2); if it does not, change the due-date node's contract to a validated `YYYY-MM-DD` field and rebuild
 
 ## 5. Docs and phone check
 
-- [ ] 5.1 Update `apps/todo-sql/mobile/README.md` (new steps in the test table; how the app is generated from the blueprint) and the roadmap in `docs/DEV/readme-todo-sql.md` §2.8; verify the documented commands run as written
-- [ ] 5.2 Run the backend and the app on the Samsung phone: edit each field, clear a due date, search, filter, show done, edit a task deleted on the web; verify each behaves as the spec says
+- [x] 5.1 Update `apps/todo-sql/mobile/README.md` (new steps in the test table; how the app is generated from the blueprint) and the roadmap in `docs/DEV/readme-todo-sql.md` §2.8; verify the documented commands run as written
+- [x] 5.2 Run the backend and the app on the Samsung phone: edit each field, clear a due date, search, filter, show done, edit a task deleted on the web; verify each behaves as the spec says
 
 ## Workflow follow-up
 
