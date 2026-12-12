@@ -14,6 +14,7 @@ code repo's own `openspec/` folder. Each code repo keeps only a pointer (`store:
 | [book-graph](https://github.com/digital-duck/book-graph) | integrated | |
 | [data-graph](https://github.com/digital-duck/data-graph) | integrated | |
 | [cve-coder](https://github.com/digital-duck/cve-coder) | integrated | |
+| [spl-py](https://github.com/digital-duck/SPL.py) | integrated | SPL language and the `spl3` CLI (repo dir `SPL.py`; token `spl-py` avoids the dot in names) |
 
 Not in this store: `qigong` (a phone app with its own spec set and rules; it stays repo-local).
 
