@@ -7,16 +7,20 @@ code repo's own `openspec/` folder. Each code repo keeps only a pointer (`store:
 
 | Repo | Status | Notes |
 |---|---|---|
-| [zinet](https://github.com/digital-duck/zinet) | integrated | the `graph.yaml` format shared by the others |
-| [app-graph](https://github.com/digital-duck/app-graph) | integrated | migrated from repo-local OpenSpec |
-| [graflang](https://github.com/digital-duck/graflang) | integrated | |
-| [work-graph](https://github.com/digital-duck/work-graph) | integrated | |
+| [zinet](https://github.com/digital-duck/zinet) | integrated / improved | the `graph.yaml` format shared by the others |
+| [app-graph](https://github.com/digital-duck/app-graph) | integrated / improved | migrated from repo-local OpenSpec |
+| [graflang](https://github.com/digital-duck/graflang) | integrated / improved | |
+| [work-graph](https://github.com/digital-duck/work-graph) | integrated / improved | |
 | [book-graph](https://github.com/digital-duck/book-graph) | integrated | |
 | [data-graph](https://github.com/digital-duck/data-graph) | integrated | |
 | [cve-coder](https://github.com/digital-duck/cve-coder) | integrated | |
 | [spl-py](https://github.com/digital-duck/SPL.py) | integrated | SPL language and the `spl3` CLI (repo dir `SPL.py`; token `spl-py` avoids the dot in names) |
 
 Not in this store: `qigong` (a phone app with its own spec set and rules; it stays repo-local).
+
+**Note**
+- 2026-12-10: run this prompt to review above codebases and improve using openspec
+  - /openspec-explore review this codebase and plan fixes to improve it
 
 ## Naming convention
 
