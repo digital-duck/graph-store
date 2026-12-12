@@ -63,3 +63,15 @@ project the user does not belong to and 403 for a role that is too low. See prop
 ## Open Questions
 
 - Whether Notes and Contacts tabs appear greyed out before their slices ship (default: not shown until built).
+
+## Findings from the build (2026-12-12)
+
+- First build: 47 of 123 passed. Two contract gaps explained almost all failures: a route inside a group folder
+  (`src/app/(tabs)/`) was given one-level imports (`'../components/...'` instead of `'../../components/...'`), and
+  `ProgressBar` rendered a `View` without `accessible`, which role queries skip. Fix: the contracts of the two tab
+  screens now state their import depth and ProgressBar says `accessible`; the profile now says that every folder, a
+  `(group)` included, counts for relative imports.
+- Second build: 121 of 123. One test of mine was ambiguous (a status name is also a filter chip's text), and one
+  contract was silent on whether a form error is the server's detail or the full message; the create screen's rule
+  was applied to the detail screen too. Third build: 123 of 123 with 2 model calls.
+- The tab bar needs no extra package: `Tabs` renders under `renderRouter` and `tabBarAccessibilityLabel` finds the tabs.
