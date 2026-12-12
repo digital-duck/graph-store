@@ -25,7 +25,7 @@
 ## 5. Blueprint and integration
 
 - [x] 5.1 Add the `mobile` component (`react_native_expo`, imports the backend, lists the routes it calls) to `apps/todo-sql/blueprint/main.graph.yaml`; verify `appgraph validate apps/todo-sql/blueprint` passes
-- [ ] 5.2 Run the real backend (`uvicorn` with `APP_SECRET_KEY` set) and the app on a phone or emulator: sign in, add, finish, delete, sign out, and wait or force a 401; verify each behaves as the specs say
+- [x] 5.2 Run the real backend (`uvicorn` with `APP_SECRET_KEY` set) and the app on a phone or emulator: sign in, add, finish, delete, sign out, and wait or force a 401; verify each behaves as the specs say
 - [x] 5.3 Update `docs/DEV/readme-todo-sql.md` phase 10 to "slice 1 done" with the lessons; verify the roadmap table and section 2.8 agree
 
 ## Workflow follow-up
